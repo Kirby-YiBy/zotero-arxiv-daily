@@ -22,14 +22,14 @@ jobs:
       - name: Update keep-alive file
         run: |
           mkdir -p .github
-          echo "Last run: $(date -u +'%Y-%m-%d') UTC" > .github/keep-alive.txt
-          echo "This file is automatically updated to keep the repository active and prevent GitHub Actions from disabling scheduled workflows." >> .github/keep-alive.txt
+          echo "Last run: $(date -u +'%Y-%m-%d') UTC" > .github/fork-keep-alive.txt
+          echo "This file is automatically updated to keep the repository active and prevent GitHub Actions from disabling scheduled workflows." >> .github/fork-keep-alive.txt
 
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add .github/keep-alive.txt
+          git add .github/fork-keep-alive.txt
           if git diff --staged --quiet; then
             echo "No changes to commit"
           else
